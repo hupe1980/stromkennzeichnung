@@ -206,6 +206,20 @@ fn both_languages_state_the_same_numbers_and_code() {
     }
 }
 
+/// The macro `dec!` expands to `rust_decimal::…`, which a doctest finds and a new project only if it is added.
+#[test]
+fn the_install_lines_name_every_crate_the_examples_need() {
+    let pages = [
+        README,
+        include_str!("../site/content/docs/getting-started.md"),
+        include_str!("../site/content/docs/getting-started.de.md"),
+    ];
+    for page in pages {
+        let install = "cargo add stromkennzeichnung\ncargo add rust_decimal rust_decimal_macros ";
+        assert!(page.contains(install) && page.contains("use rust_decimal_macros::dec;"));
+    }
+}
+
 #[test]
 fn every_page_is_in_both_languages() {
     let docs = concat!(env!("CARGO_MANIFEST_DIR"), "/site/content/docs");

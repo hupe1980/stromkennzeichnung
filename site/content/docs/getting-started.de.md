@@ -30,7 +30,7 @@ Geht etwas nicht auf, gibt es keine Kennzeichnung, sondern eine Meldung, die Lie
 
 ```sh
 cargo add stromkennzeichnung
-cargo add rust_decimal_macros   # für dec!(…)
+cargo add rust_decimal rust_decimal_macros   # für dec!(…)
 ```
 
 ```rust

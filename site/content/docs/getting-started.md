@@ -28,7 +28,7 @@ If something does not add up, there is no label but a message that names the del
 
 ```sh
 cargo add stromkennzeichnung
-cargo add rust_decimal_macros   # for dec!(…)
+cargo add rust_decimal rust_decimal_macros   # for dec!(…)
 ```
 
 ```rust

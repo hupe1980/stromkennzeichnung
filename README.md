@@ -28,7 +28,7 @@ uvx stromkennzeichnung case.json             # prints the label; --json for JSON
 
 ```sh
 cargo add stromkennzeichnung
-cargo add rust_decimal_macros   # for dec!(…)
+cargo add rust_decimal rust_decimal_macros   # for dec!(…)
 ```
 
 ```rust
