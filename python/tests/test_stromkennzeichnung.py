@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 from decimal import Decimal
+from importlib.util import find_spec
 from pathlib import Path
 from typing import Any
 
@@ -217,21 +218,29 @@ def test_bills_do_not_copy(case: dict[str, Any]) -> None:
     assert label.bill("Ökostrom")[1] is label.bill("Ökostrom")[1]
 
 
-@pytest.mark.parametrize(
-    "page", ["python/README.md", "site/content/docs/python.md", "site/content/docs/python.de.md"]
-)
+PAGES = ["python/README.md", "site/content/docs/python.md", "site/content/docs/python.de.md"]
+
+
+def code(page: str) -> list[str]:
+    blocks = re.findall(r"^```python\n(.*?)^```$", (ROOT / page).read_text(encoding="utf-8"), re.S | re.M)
+    assert blocks
+    return blocks
+
+
+@pytest.mark.parametrize("page", PAGES)
 def test_the_documentation_runs(page: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     (tmp_path / "case.json").write_text(CASE.read_text(encoding="utf-8"), encoding="utf-8")
     monkeypatch.chdir(tmp_path)
-    blocks = re.findall(r"^```python\n(.*?)^```$", (ROOT / page).read_text(encoding="utf-8"), re.S | re.M)
-    assert blocks
     names: dict[str, Any] = {}
-    for block in blocks:
+    for block in code(page):
         exec(compile(block, page, "exec"), names)
 
-    # The types are for the reader's checker, so it must accept what the reader copies.
+
+@pytest.mark.skipif(find_spec("mypy") is None, reason="the runners that test the wheels have no mypy")
+@pytest.mark.parametrize("page", PAGES)
+def test_a_type_checker_accepts_the_documentation(page: str, tmp_path: Path) -> None:
     example = tmp_path / "example.py"
-    example.write_text("\n".join(blocks), encoding="utf-8")
+    example.write_text("\n".join(code(page)), encoding="utf-8")
     checked = subprocess.run(
         [sys.executable, "-m", "mypy", "--strict", str(example)], capture_output=True, text=True, check=False
     )
