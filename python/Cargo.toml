@@ -1,0 +1,42 @@
+[package]
+name = "stromkennzeichnung-python"
+# The crate's version: a test and the release check that they agree.
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "The Python package stromkennzeichnung: the crate behind a typed Python module"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/hupe1980/stromkennzeichnung"
+publish = false
+# The Python package's description too (`readme` is dynamic in pyproject.toml).
+readme = "README.md"
+# What the sdist takes from this directory.
+include = ["/rust/**/*.rs", "/README.md", "/LICENSE-MIT", "/LICENSE-APACHE", "/pyproject.toml",
+           "/src/stromkennzeichnung/*.py", "/src/stromkennzeichnung/*.pyi",
+           "/src/stromkennzeichnung/example.json", "/src/stromkennzeichnung/py.typed"]
+
+[lib]
+name = "stromkennzeichnung_python"
+path = "rust/lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+stromkennzeichnung = { path = "..", features = ["serde"] }
+# abi3: one wheel per platform for every CPython from 3.11.
+pyo3 = { version = "0.30", features = ["abi3-py311", "rust_decimal"] }
+rust_decimal = { version = "1.43", default-features = false, features = ["std"] }
+# Keys in the order of the types.
+serde_json = { version = "1", features = ["preserve_order"] }
+# Names the place of a mistake: `portfolio.products.Ökostrom.kwh`.
+serde_path_to_error = "0.1"
+
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[workspace]

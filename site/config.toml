@@ -1,0 +1,93 @@
+base_url = "https://hupe1980.github.io/stromkennzeichnung"
+title = "stromkennzeichnung"
+description = "Compute the German electricity label (Stromkennzeichnung, § 42 EnWG): every energy mix, CO₂ and radioactive waste per kWh, in Rust, Python or on the command line."
+default_language = "en"
+author = "hupe1980"
+compile_sass = false
+build_search_index = false
+generate_feeds = false
+minify_html = true
+
+[translations]
+skip = "Skip to content"
+home = "stromkennzeichnung home"
+docs = "Docs"
+documentation = "Documentation"
+overview = "Overview"
+main_nav = "Main"
+project = "Project"
+source_code = "Source code"
+api_reference = "API reference"
+changelog = "Changelog"
+security = "Security"
+report = "Report an issue"
+footer = "The German electricity label for Rust and Python."
+disclaimer = "Not legal advice. Not affiliated with the BDEW, the Umweltbundesamt or any authority."
+on_this_page = "On this page"
+edit = "Edit this page on GitHub"
+previous = "Previous"
+next = "Next"
+pager = "Previous and next page"
+breadcrumb = "Breadcrumb"
+copy = "Copy"
+copied = "Copied"
+og_alt = "stromkennzeichnung: the German electricity label for Rust and Python"
+og_locale = "en_US"
+title_long = "German electricity label (§ 42 EnWG) in Rust and Python"
+
+[languages.de]
+title = "stromkennzeichnung"
+description = "Stromkennzeichnung nach § 42 EnWG berechnen: alle Energieträgermixe, CO₂ und radioaktiver Abfall je kWh, in Rust, Python oder auf der Kommandozeile."
+
+[languages.de.translations]
+skip = "Zum Inhalt"
+home = "stromkennzeichnung, Startseite"
+docs = "Doku"
+documentation = "Dokumentation"
+overview = "Übersicht"
+main_nav = "Hauptmenü"
+project = "Projekt"
+source_code = "Quellcode"
+api_reference = "API-Referenz"
+changelog = "Änderungen"
+security = "Sicherheit"
+report = "Fehler melden"
+footer = "Die Stromkennzeichnung für Rust und Python."
+disclaimer = "Keine Rechtsberatung. Keine Verbindung zum BDEW, zum Umweltbundesamt oder zu einer Behörde."
+on_this_page = "Auf dieser Seite"
+edit = "Diese Seite auf GitHub bearbeiten"
+previous = "Zurück"
+next = "Weiter"
+pager = "Vorige und nächste Seite"
+breadcrumb = "Pfad"
+copy = "Kopieren"
+copied = "Kopiert"
+og_alt = "stromkennzeichnung: die Stromkennzeichnung für Rust und Python"
+og_locale = "de_DE"
+title_long = "Stromkennzeichnung nach § 42 EnWG berechnen (Rust, Python)"
+
+[link_checker]
+internal_level = "error"
+
+[markdown]
+insert_anchor_links = "right"
+smart_punctuation = false
+bottom_footnotes = true
+
+[markdown.highlighting]
+style = "class"
+light_theme = "ayu-light"
+dark_theme = "ayu-dark"
+
+[extra]
+msrv = "1.85"
+# The package's version and the day the pages were last checked: both appear in the structured data.
+version = "0.1.0"
+reviewed = "2026-12-28"
+repository = "https://github.com/hupe1980/stromkennzeichnung"
+author_url = "https://github.com/hupe1980"
+crate_name = "stromkennzeichnung"
+crates_io = "https://crates.io/crates/stromkennzeichnung"
+pypi = "https://pypi.org/project/stromkennzeichnung/"
+docs_rs = "https://docs.rs/stromkennzeichnung"
+license = "MIT OR Apache-2.0"

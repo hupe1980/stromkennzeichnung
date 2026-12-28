@@ -1,0 +1,23 @@
+# stromkennzeichnung
+
+> The German electricity label (Stromkennzeichnung, § 42 EnWG) as a Rust library, a Python package and a command. From a supplier's deliveries, purchases and cancelled guarantees of origin it computes total, company sales, product, remaining and tenants' mix, names the mix of unknown origin, with CO₂ and radioactive waste per kWh and shares that add up to exactly 100 %. Input that does not add up is refused by name and amount. MIT OR Apache-2.0. Not legal advice.
+
+- Start: `uvx stromkennzeichnung --example case.json`, then `uvx stromkennzeichnung case.json` (`--json` for JSON)
+- Rust: `Portfolio::new(2025).rest(Delivery::new(kwh).remainder(Origin::Unknown)).product("Ökostrom", Delivery::new(kwh).guarantees("NO", mwh)).label(&reference)?`, then `label.bill(&["Ökostrom"])?` for the mixes a customer's bill must show, the mix of unknown origin last
+- Python: `stromkennzeichnung.label(portfolio, reference)` with dictionaries, `load(path)` with a JSON file
+- The caller supplies the BDEW's yearly figures (German average, mix of unknown origin); the package holds none
+
+## Docs
+
+- [Getting started](https://hupe1980.github.io/stromkennzeichnung/docs/getting-started/): the command and a complete Rust program
+- [The label explained](https://hupe1980.github.io/stromkennzeichnung/docs/electricity-label/): what it must show, who must publish it, where, from when, who checks it
+- [The data](https://hupe1980.github.io/stromkennzeichnung/docs/data/): where each input is from, the JSON format, what is refused
+- [The rules](https://hupe1980.github.io/stromkennzeichnung/docs/rules/): the mixes, EEG-supported share, unknown origin, guarantees, rounding, a worked example, bills, register
+- [Python](https://hupe1980.github.io/stromkennzeichnung/docs/python/): functions, members, errors, command
+- [Glossary](https://hupe1980.github.io/stromkennzeichnung/docs/glossary/): the German terms in English
+- [Auf Deutsch](https://hupe1980.github.io/stromkennzeichnung/de/): dieselben Seiten
+
+## Optional
+
+- [API reference](https://docs.rs/stromkennzeichnung)
+- [Source code](https://github.com/hupe1980/stromkennzeichnung)

@@ -1,0 +1,28 @@
+{
+  "reference": {
+    "year": 2025,
+    "source": "BDEW, 13.04.2026 (Deutschland); Beispielwerte (unbekannte Herkunft)",
+    "german": {
+      "shares": {"nuclear": 0, "coal": 22.3, "natural_gas": 14.7, "other_fossil": 1.4, "renewable": 10.7, "eeg": 50.9},
+      "co2": 300
+    },
+    "unknown": {
+      "shares": {"nuclear": 3.7, "coal": 64.4, "natural_gas": 27.4, "other_fossil": 2.7, "renewable": 1.8},
+      "co2": 775
+    }
+  },
+  "portfolio": {
+    "year": 2025,
+    "rest": {
+      "kwh": 60000000,
+      "purchases": [
+        {"kwh": 20000000, "from": {"shares": {"coal": 35, "natural_gas": 65}, "co2": 560}},
+        {"from": "unknown"}
+      ]
+    },
+    "products": {
+      "Ökostrom": {"kwh": 39999100, "guarantees": {"NO": 30000, "AT": 10000}}
+    },
+    "tenant_kwh": 120000
+  }
+}

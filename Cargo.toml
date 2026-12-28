@@ -1,19 +1,48 @@
 [package]
 name = "stromkennzeichnung"
-version = "0.0.1"
+version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
-description = "German electricity labelling (Stromkennzeichnung, § 42 EnWG) for Rust: company, product and residual energy mix, CO₂ and radioactive waste per kWh"
+description = "German electricity label (Stromkennzeichnung, § 42 EnWG): energy mixes, CO₂ and radioactive waste per kWh from a supplier's deliveries and purchases"
 documentation = "https://docs.rs/stromkennzeichnung"
+homepage = "https://hupe1980.github.io/stromkennzeichnung/"
 repository = "https://github.com/hupe1980/stromkennzeichnung"
 readme = "README.md"
 license = "MIT OR Apache-2.0"
 keywords = ["stromkennzeichnung", "energy", "germany", "electricity", "fuel-mix"]
-categories = ["science"]
-include = ["/src", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
+categories = ["finance", "science"]
+# The website pages are included because their Rust examples are doctests of the library.
+include = [
+    "/src", "/examples", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE",
+    "/site/content/docs/*.md",
+]
 
 [dependencies]
+rust_decimal = { version = "1.37", default-features = false, features = ["std"] }
+serde = { version = "1.0.200", features = ["derive"], optional = true }
+
+[features]
+## The input types and the label as JSON or any other format of `serde`; decimals are written as strings.
+serde = ["dep:serde", "rust_decimal/serde"]
+
+[dev-dependencies]
+proptest = { version = "1.5", default-features = false, features = ["std"] }
+rust_decimal_macros = "1.37"
+serde_json = "1"
+
+[[example]]
+name = "case"
+required-features = ["serde"]
+
+[package.metadata.docs.rs]
+all-features = true
 
 [lints.rust]
 unsafe_code = "forbid"
 missing_docs = "warn"
+
+[lints.clippy]
+float_arithmetic = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

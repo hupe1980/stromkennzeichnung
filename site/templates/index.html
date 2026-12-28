@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": {{ config.title | json_encode | safe }},
+      "url": {{ (config.base_url ~ "/") | json_encode | safe }},
+      "description": {{ config.description | json_encode | safe }},
+      "inLanguage": ["en", "de"]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": {{ config.extra.crate_name | json_encode | safe }},
+      "description": {{ config.description | json_encode | safe }},
+      "codeRepository": {{ config.extra.repository | json_encode | safe }},
+      "programmingLanguage": ["Rust", "Python"],
+      "softwareVersion": {{ config.extra.version | json_encode | safe }},
+      "dateModified": {{ config.extra.reviewed | json_encode | safe }},
+      "author": { "@type": "Person", "name": {{ config.author | json_encode | safe }}, "url": {{ config.extra.author_url | json_encode | safe }} },
+      "license": ["https://spdx.org/licenses/MIT.html", "https://spdx.org/licenses/Apache-2.0.html"],
+      "url": {{ section.permalink | json_encode | safe }},
+      "inLanguage": {{ lang | json_encode | safe }}
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": {{ lang | json_encode | safe }},
+      "mainEntity": [
+        {% for item in section.extra.faq %}{
+          "@type": "Question",
+          "name": {{ item.q | json_encode | safe }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | json_encode | safe }} }
+        }{% if not loop.last %},{% endif %}{% endfor %}
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+{% block content %}
+{%- set text = section.extra.text %}
+{#- The figures stand once, on the English page, where a test compares them with the library. -#}
+{%- set english = get_section(path="_index.md", lang="en") %}
+{%- set label = english.extra.label %}
+{%- set point = "." %}{% if lang == "de" %}{% set_global point = "," %}{% endif %}
+{% set docs_index = "docs/_index.md" %}{% if lang == "de" %}{% set_global docs_index = "docs/_index.de.md" %}{% endif %}
+<div class="wrap">
+  <section class="hero">
+    <p class="eyebrow">{{ text.eyebrow }}</p>
+    <h1>{{ text.headline }} <span class="accent">{{ text.accent }}</span></h1>
+    <p class="lede">{{ text.lede }}</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="{{ get_url(path='@/docs/getting-started.md', lang=lang) }}">{{ text.start }}</a>
+      <a class="btn" href="{{ get_url(path='@/docs/label.md', lang=lang) }}">{{ text.learn }}</a>
+    </div>
+  </section>
+
+  <figure class="label" aria-labelledby="label-caption">
+    <figcaption id="label-caption"><strong>{{ text.label_title }}</strong> {{ text.label_caption }}</figcaption>
+    <div class="bars" aria-hidden="true">
+      {% for mix in label.mixes %}
+      <span>{{ text.mixes[loop.index0] }}</span>
+      <div class="bar">
+        {%- set column = loop.index0 -%}
+        {%- for source in label.sources %}{% set share = source.shares[column] %}{% if share != "0.0" and share != "" %}<i style="flex: {{ share }}; background: var(--s-{{ source.key }})" title="{{ source.name }}: {{ share | replace(from=".", to=point) }} %"></i>{% endif %}{% endfor -%}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="numbers">
+      <table>
+        <thead><tr><th></th>{% for mix in label.mixes %}<th scope="col">{{ text.mixes[loop.index0] }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for source in label.sources %}
+          <tr><th scope="row"><i class="key" style="background: var(--s-{{ source.key }})"></i><span lang="de">{{ source.name }}</span>{% if lang == "en" %} <small>{{ source.en }}</small>{% endif %}</th>{% for share in source.shares %}<td>{% if share == "" %}–{% else %}{{ share | replace(from=".", to=point) }} %{% endif %}</td>{% endfor %}</tr>
+          {% endfor %}
+          <tr><th scope="row">{{ text.co2 }}</th>{% for mix in label.mixes %}<td>{{ mix.co2 }}</td>{% endfor %}</tr>
+          <tr><th scope="row">{{ text.waste }}</th>{% for mix in label.mixes %}<td>{{ mix.waste | replace(from=".", to=point) }}</td>{% endfor %}</tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend">{{ text.label_legend }} <a href="{{ get_url(path='@/docs/rules.md', lang=lang) }}#example">{{ text.label_link }}</a></p>
+  </figure>
+
+  <section aria-labelledby="steps">
+    <h2 id="steps">{{ text.steps }}</h2>
+    <ol class="steps">
+      {% for step in section.extra.steps %}
+      <li><h3>{{ step.title }}</h3><p>{{ step.text }}</p>{% if step.code %}<pre><code>{{ step.code }}</code></pre>{% endif %}</li>
+      {% endfor %}
+    </ol>
+  </section>
+  <section aria-labelledby="why">
+    <h2 id="why">{{ text.why }}</h2>
+    <div class="grid features">
+      {% for card in section.extra.cards %}
+      <div class="card"><h3>{{ card.title }}</h3><p>{{ card.text | markdown(inline=true) | safe }}</p></div>
+      {% endfor %}
+    </div>
+  </section>
+  <section aria-labelledby="faq" class="faq">
+    <h2 id="faq">{{ text.faq }}</h2>
+    {% for item in section.extra.faq %}
+    <details{% if loop.index <= 2 %} open{% endif %}><summary>{{ item.q }}</summary><p>{{ item.a }}</p></details>
+    {% endfor %}
+  </section>
+  <section aria-labelledby="docs">
+    <h2 id="docs">{{ trans(key="documentation", lang=lang) }}</h2>
+    <div class="grid">
+      {% set docs = get_section(path=docs_index) %}
+      {% for p in docs.pages %}
+      <a class="card card-link" href="{{ p.permalink }}"><h3>{{ p.title }}</h3><p>{{ p.description }}</p></a>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

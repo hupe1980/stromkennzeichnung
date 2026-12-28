@@ -41,6 +41,15 @@ jobs:
             echo "::error::Tag must match the package version v$version"
             exit 1
           fi
+          # PyPI writes pre-releases another way, and the check of its files would fail after the crate is out.
+          if [[ "$version" == *-* ]]; then
+            echo "::error::Pre-releases are not supported"
+            exit 1
+          fi
+          if ! grep -qE "^## ${version//./\\.} \([0-9]{4}-[0-9]{2}-[0-9]{2}\)$" CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no date for $version"
+            exit 1
+          fi
           published=$(curl -fsSL --retry 3 https://index.crates.io/st/ro/stromkennzeichnung |
             jq -sr --arg v "$version" '
               if any(.[]; .vers == $v and .yanked) then error("version is yanked")
@@ -58,11 +67,15 @@ jobs:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
         run: cargo publish --locked
 
+  python:
+    needs: ci
+    uses: ./.github/workflows/python.yml
+
   # Needs the environment `pypi` and the trusted publisher on PyPI (this repository,
   # workflow release.yml, environment pypi).
   pypi:
     name: Publish to PyPI
-    needs: publish
+    needs: [publish, python]
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
@@ -70,8 +83,18 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: python
+          pattern: python-*
+          merge-multiple: true
           path: dist
+      - name: Every file has the tag's version
+        run: |
+          ls dist
+          for file in dist/*; do
+            if [[ "$file" != dist/stromkennzeichnung-"${GITHUB_REF_NAME#v}"[-.]* ]]; then
+              echo "::error::$file is not of $GITHUB_REF_NAME"
+              exit 1
+            fi
+          done
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           packages-dir: dist

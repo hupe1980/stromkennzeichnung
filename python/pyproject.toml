@@ -1,30 +1,70 @@
 [build-system]
-requires = ["hatchling>=1.27,<2"]
-build-backend = "hatchling.build"
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
 
 [project]
 name = "stromkennzeichnung"
-version = "0.0.1"
-description = "German electricity labelling (Stromkennzeichnung, § 42 EnWG) for Python: company, product and residual energy mix, CO₂ and radioactive waste per kWh"
-readme = "README.md"
+# Version and readme from Cargo.toml.
+dynamic = ["version", "readme"]
+description = "German electricity label (Stromkennzeichnung, § 42 EnWG): energy mixes, CO₂ and radioactive waste per kWh from a supplier's deliveries and purchases"
 requires-python = ">=3.11"
 license = "MIT OR Apache-2.0"
-license-files = ["LICENSE-*"]
-keywords = ["stromkennzeichnung", "enwg", "energy", "germany", "electricity labelling", "fuel mix"]
+# The license texts are found as LICENSE-* here: copies of the repository's, kept equal by the tests.
+# (Naming them in `license-files` collides with the crate's in the sdist.)
+keywords = ["stromkennzeichnung", "enwg", "energy", "germany", "electricity label", "fuel mix", "herkunftsnachweise"]
 classifiers = [
-    "Development Status :: 1 - Planning",
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "Natural Language :: English",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Rust",
     "Topic :: Scientific/Engineering",
     "Typing :: Typed",
 ]
 dependencies = []
 
+[project.scripts]
+stromkennzeichnung = "stromkennzeichnung.__main__:main"
+
 [project.urls]
+Homepage = "https://hupe1980.github.io/stromkennzeichnung/"
+Documentation = "https://hupe1980.github.io/stromkennzeichnung/docs/python/"
 Repository = "https://github.com/hupe1980/stromkennzeichnung"
 Changelog = "https://github.com/hupe1980/stromkennzeichnung/blob/main/CHANGELOG.md"
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/stromkennzeichnung"]
+[tool.maturin]
+python-source = "src"
+module-name = "stromkennzeichnung._native"
+locked = true
+# Never a build product or a cache, whatever Git ignores.
+exclude = ["**/__pycache__/**", "**/*.pyc", "**/*.so", "**/*.pyd", "**/*.dylib"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "RUF"]
+
+[tool.mypy]
+strict = true
+
+# `just python`: build, test, type-check.
+[dependency-groups]
+dev = [
+    "maturin>=1.16,<2",
+    "mypy>=1.18",
+    "pytest>=8.4",
+    "ruff>=0.13",
+]
