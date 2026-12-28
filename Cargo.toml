@@ -1,0 +1,19 @@
+[package]
+name = "stromkennzeichnung"
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.85"
+description = "German electricity labelling (Stromkennzeichnung, § 42 EnWG) for Rust: company, product and residual energy mix, CO₂ and radioactive waste per kWh"
+documentation = "https://docs.rs/stromkennzeichnung"
+repository = "https://github.com/hupe1980/stromkennzeichnung"
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+keywords = ["stromkennzeichnung", "energy", "germany", "electricity", "fuel-mix"]
+categories = ["science"]
+include = ["/src", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"

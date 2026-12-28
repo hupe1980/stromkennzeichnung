@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "stromkennzeichnung"
+version = "0.0.1"
+description = "German electricity labelling (Stromkennzeichnung, § 42 EnWG) for Python: company, product and residual energy mix, CO₂ and radioactive waste per kWh"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-*"]
+keywords = ["stromkennzeichnung", "enwg", "energy", "germany", "electricity labelling", "fuel mix"]
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/hupe1980/stromkennzeichnung"
+Changelog = "https://github.com/hupe1980/stromkennzeichnung/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/stromkennzeichnung"]
