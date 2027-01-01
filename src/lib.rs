@@ -1,4 +1,4 @@
-//! The German electricity label (Stromkennzeichnung, § 42 EnWG).
+//! The German electricity label (Stromkennzeichnung, § 42 EnWG), and in [`gas`] the label for gas and hydrogen (§ 42d).
 //!
 //! From what a supplier delivered and purchased in a year, this crate computes every energy mix the supplier must
 //! publish, with CO₂ and radioactive waste per kWh and shares that add up to 100 %.
@@ -42,6 +42,7 @@
 #![cfg_attr(docsrs, feature(doc_cfg))]
 
 mod error;
+pub mod gas;
 #[cfg(feature = "serde")]
 mod json;
 mod label;
@@ -49,7 +50,7 @@ mod mix;
 mod portfolio;
 mod round;
 
-pub use error::Error;
+pub use error::{Error, Place};
 #[cfg(feature = "serde")]
 pub use json::Case;
 pub use label::{CountryShare, Label, LabelMix, MixKind, Register, Share};
@@ -70,4 +71,8 @@ mod pages {
     struct Data;
     #[doc = include_str!("../site/content/docs/data.de.md")]
     struct Daten;
+    #[doc = include_str!("../site/content/docs/gas.md")]
+    struct Gas;
+    #[doc = include_str!("../site/content/docs/gas.de.md")]
+    struct GasDeutsch;
 }

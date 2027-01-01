@@ -13,6 +13,11 @@ en = "German Association of Energy and Water Industries"
 text = "Der Verband veröffentlicht jeden April die Stromerzeugung in Deutschland, stellt registrierten Lieferanten den Mix unbekannter Herkunft bereit und schreibt den Leitfaden, dem die meisten Lieferanten folgen. Er ist eine Empfehlung, kein Gesetz."
 
 [[extra.terms]]
+term = "Brennwert"
+en = "gross calorific value"
+text = "Die Energie im Gas einschließlich der Wärme im Wasserdampf des Abgases. Gasrechnungen zählen kWh danach; Werte je kWh Heizwert sind größer."
+
+[[extra.terms]]
 term = "EEG"
 en = "Renewable Energy Sources Act"
 text = "Das Gesetz, nach dem erneuerbare Stromerzeugung in Deutschland gefördert wird. Der geförderte Strom wird allen Kunden gleich ausgewiesen, was sie auch gekauft haben."
@@ -71,6 +76,11 @@ text = "Der Mix eines Gebäudes mit Mieterstrom: der Strom vom Dach und die übr
 term = "Produktmix"
 en = "product mix"
 text = "Der Mix eines Produkts, das von dem abweicht, was andere Kunden bekommen, mit dem EEG-geförderten Anteil."
+
+[[extra.terms]]
+term = "Restenergieträgermix"
+en = "residual mix"
+text = "Was vom Gas oder Wasserstoff eines Landes übrig bleibt, wenn alles durch Herkunftsnachweise Beanspruchte abgezogen ist. Er steht für das, dessen Herkunft niemand belegen kann (§ 42d Abs. 7 EnWG)."
 
 [[extra.terms]]
 term = "Strom unbekannter Herkunft"

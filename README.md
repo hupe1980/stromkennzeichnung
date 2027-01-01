@@ -5,7 +5,8 @@
 [![docs.rs](https://img.shields.io/docsrs/stromkennzeichnung)](https://docs.rs/stromkennzeichnung)
 [![CI](https://github.com/hupe1980/stromkennzeichnung/actions/workflows/ci.yml/badge.svg)](https://github.com/hupe1980/stromkennzeichnung/actions/workflows/ci.yml)
 
-Compute the German electricity label (Stromkennzeichnung, § 42 EnWG) in Rust, in Python or on the command line.
+Compute the German electricity label (Stromkennzeichnung, § 42 EnWG) and the label for gas and hydrogen (§ 42d EnWG)
+in Rust, in Python or on the command line.
 
 Every supplier in Germany must tell its customers which energy sources their electricity came from, and how much CO₂ and
 radioactive waste it caused. From what you delivered and purchased in a year, this library computes every energy mix the law
@@ -15,6 +16,7 @@ asks for.
 ([deutsch](https://hupe1980.github.io/stromkennzeichnung/de/)) ·
 **[The label explained](https://hupe1980.github.io/stromkennzeichnung/docs/electricity-label/)** ·
 **[The rules](https://hupe1980.github.io/stromkennzeichnung/docs/rules/)** ·
+**[Gas and hydrogen](https://hupe1980.github.io/stromkennzeichnung/docs/gas-label/)** ·
 **[API reference](https://docs.rs/stromkennzeichnung)**
 
 ## A label from a file
@@ -93,7 +95,32 @@ Bezugsgrößen: BDEW, 13.04.2026
 
 [In Python](python/README.md) the same takes one call with two dictionaries.
 
+## Gas and hydrogen
+
+Since 2027-01-01 suppliers of gas and hydrogen owe a label too. Every bill shows what this customer got:
+
+```rust
+use rust_decimal_macros::dec;
+use stromkennzeichnung::gas::{self, Mix, Source::*};
+
+fn main() -> Result<(), stromkennzeichnung::Error> {
+    let biomethane = Mix::of(RenewableGas, dec!(0))?;
+    let natural_gas = Mix::of(OtherGas, dec!(181.4))?; // g CO₂ per kWh as billed, by gross calorific value
+    let tariff = Mix::blend([(dec!(10), biomethane), (dec!(90), natural_gas)])?;
+
+    let bill = gas::bill([(3_000, natural_gas), (9_000, tariff)])?;
+    assert_eq!(bill.share(RenewableGas).percent, dec!(7.5));
+    Ok(())
+}
+```
+
+`gas::Portfolio` computes the supplier's yearly mix, in Germany and in all member states;
+`uvx stromkennzeichnung --gas --example gas.json` writes a case for it.
+[The page on gas and hydrogen](https://hupe1980.github.io/stromkennzeichnung/docs/gas-label/) explains it.
+
 ## What it does
+
+For electricity:
 
 - **Every mix the law names**: total, company sales, each product, remaining, tenants with electricity from their roof, the
   German average, and the mix of unknown origin.

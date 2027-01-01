@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.0 (2027-01-01)
+
+The label for gas and hydrogen (§ 42d EnWG), in force since this day.
+
+- `gas::bill` computes the mix of one customer's bill from the kWh billed and the mix each contract promises;
+  `gas::Mix::blend` makes a tariff such as 10 % biomethane and 90 % natural gas.
+- `gas::Portfolio::label` computes the supplier's mix of a calendar year in Germany and in all member states, with CO₂, the six
+  categories, blended hydrogen apart, and the kWh that guarantees of origin cover.
+- JSON (`gas::Case`), Python (`stromkennzeichnung.gas`) and the command (`--gas`) do the same.
+- Breaking: errors name the delivery as `Place` and sources by their JSON name; `Error::Share` and `Error::Co2` say how many
+  decimals are allowed.
+- Breaking: an electricity portfolio of a year before 2023 is refused: other rules applied.
+
 ## 0.1.0 (2026-12-28)
 
 The first working version.

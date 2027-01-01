@@ -12,6 +12,11 @@ en = "German Association of Energy and Water Industries"
 text = "It publishes the German average every April, gives registered suppliers the mix of unknown origin, and writes the guide most suppliers follow. The guide is a recommendation, not law."
 
 [[extra.terms]]
+term = "Brennwert"
+en = "gross calorific value"
+text = "The energy in gas including the heat in its exhaust vapour. Gas bills count kWh by it; figures per kWh of Heizwert (net calorific value) are larger."
+
+[[extra.terms]]
 term = "EEG"
 en = "Renewable Energy Sources Act"
 text = "The law under which renewable generation in Germany is supported. The electricity it supports is shown to all customers alike, whatever they bought."
@@ -70,6 +75,11 @@ text = "The mix of one building with tenant electricity: what came from its roof
 term = "Produktmix"
 en = "product mix"
 text = "The mix of one product that differs from what other customers get, with the EEG-supported share."
+
+[[extra.terms]]
+term = "Restenergieträgermix"
+en = "residual mix"
+text = "What is left of a country's gas or hydrogen when everything claimed by guarantees of origin is taken out. It stands for what nobody can prove the origin of (§ 42d Abs. 7 EnWG)."
 
 [[extra.terms]]
 term = "Strom unbekannter Herkunft"

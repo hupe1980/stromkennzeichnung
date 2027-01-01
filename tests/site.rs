@@ -180,6 +180,7 @@ fn both_languages_state_the_same_numbers_and_code() {
         "docs/label",
         "docs/data",
         "docs/rules",
+        "docs/gas",
         "docs/python",
         "docs/glossary"
     ];
@@ -230,7 +231,23 @@ fn every_page_is_in_both_languages() {
     for name in names.iter().filter(|name| !name.ends_with(".de.md")) {
         assert!(names.contains(&name.replace(".md", ".de.md")), "{name}");
     }
-    assert_eq!(names.len(), 2 * 7, "add a new page to the tests above");
+    assert_eq!(names.len(), 2 * 8, "add a new page to the tests above");
+}
+
+#[test]
+fn the_gas_page_shows_what_its_example_prints() {
+    use stromkennzeichnung::gas::{self, Mix, Source};
+    let of = |source, co2| Mix::of(source, co2).unwrap();
+    let (biomethane, natural_gas) = (of(Source::RenewableGas, dec!(0)), of(Source::OtherGas, dec!(181.4)));
+    let tariff = Mix::blend([(dec!(10), biomethane), (dec!(90), natural_gas)]).unwrap();
+    let bill = gas::bill([(3_000, natural_gas), (9_000, tariff)]).unwrap();
+    let pages = [include_str!("../site/content/docs/gas.md"), include_str!("../site/content/docs/gas.de.md")];
+    for page in pages {
+        assert!(page.contains(&format!("```text\n{bill}```")));
+    }
+    // EBeV 2030: t CO₂ per GJ × GJ per MWh of gross calorific value; 3.6 GJ per MWh of net calorific value.
+    assert_eq!((dec!(0.0558) * dec!(3.2508) * dec!(1000)).round_dp(1), natural_gas.co2());
+    assert_eq!((dec!(0.0558) * dec!(3.6) * dec!(1000)).round_dp(0), dec!(201));
 }
 
 #[test]

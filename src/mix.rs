@@ -6,7 +6,7 @@ use rust_decimal::Decimal;
 use crate::Error;
 
 /// Decimals an input may have.
-const DECIMALS: u32 = 4;
+pub(crate) const DECIMALS: u32 = 4;
 /// 100 % in the integers used inside: 1/10,000 %.
 pub(crate) const HUNDRED: i128 = 1_000_000;
 
@@ -143,15 +143,16 @@ impl Mix {
         for (source, share) in shares {
             let i = source as usize;
             if std::mem::replace(&mut seen[i], true) {
-                return Err(Error::SourceTwice(source));
+                return Err(Error::SourceTwice(source.key()));
             }
-            all[i] = scaled(share, HUNDRED).ok_or(Error::Share(share))?;
+            all[i] = scaled(share, DECIMALS, HUNDRED).ok_or(Error::Share { share, decimals: DECIMALS })?;
         }
         let sum: i128 = all.iter().sum();
         if sum != HUNDRED {
             return Err(Error::Sum(unscaled(sum)));
         }
-        let co2 = scaled(co2_g_per_kwh, 100 * HUNDRED).ok_or(Error::Co2(co2_g_per_kwh))?;
+        let co2 = scaled(co2_g_per_kwh, DECIMALS, 100 * HUNDRED)
+            .ok_or(Error::Co2 { co2: co2_g_per_kwh, decimals: DECIMALS })?;
         Ok(Self { shares: all, co2 })
     }
 
@@ -212,7 +213,7 @@ impl Reference {
             return Err(Error::EegShare(unscaled(eeg)));
         }
         if let Some(source) = unknown.supported() {
-            return Err(Error::Unknown(source));
+            return Err(Error::Unknown(source.key()));
         }
         Ok(Self { year, source, german, unknown })
     }
@@ -249,10 +250,10 @@ pub(crate) fn check_name(name: &str) -> Result<(), Error> {
     Ok(())
 }
 
-/// A figure in units of 1/10,000, from 0 to `most`.
-fn scaled(value: Decimal, most: i128) -> Option<i128> {
+/// A figure as an integer with that many decimals, from 0 to `most`.
+pub(crate) fn scaled(value: Decimal, decimals: u32, most: i128) -> Option<i128> {
     let n = value.normalize();
-    let up = 10_i128.pow(DECIMALS.checked_sub(n.scale())?);
+    let up = 10_i128.pow(decimals.checked_sub(n.scale())?);
     n.mantissa().checked_mul(up).filter(|scaled| (0..=most).contains(scaled))
 }
 

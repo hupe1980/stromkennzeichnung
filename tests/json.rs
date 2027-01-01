@@ -60,7 +60,7 @@ fn numbers_are_read_digit_by_digit() {
     }
     for refused in ["\"22.30000000000000000000000000001\"", "1e-40", "1e300", "\"\"", "{}", "null"] {
         let error = read(refused).unwrap_err().to_string();
-        assert!(error.contains("expected a number with at most four decimals"), "{refused}: {error}");
+        assert!(error.contains("expected a decimal number"), "{refused}: {error}");
     }
 }
 

@@ -53,7 +53,7 @@ impl Case {
     }
 }
 
-trait Key: Ord + Clone {
+pub(crate) trait Key: Ord + Clone {
     fn text(&self) -> &str;
 }
 
@@ -70,7 +70,7 @@ impl Key for Source {
 }
 
 /// A map as pairs in the order written; a doubled key is an error, not overwritten.
-struct Pairs<K, V>(Vec<(K, V)>);
+pub(crate) struct Pairs<K, V>(pub Vec<(K, V)>);
 
 impl<K, V> Default for Pairs<K, V> {
     fn default() -> Self {
@@ -104,7 +104,7 @@ impl<'de, K: Deserialize<'de> + Key, V: Deserialize<'de>> Deserialize<'de> for P
     }
 }
 
-struct AsMap<'a, K, V>(&'a [(K, V)]);
+pub(crate) struct AsMap<'a, K, V>(pub &'a [(K, V)]);
 
 impl<K: Serialize, V: Serialize> Serialize for AsMap<'_, K, V> {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
@@ -129,7 +129,7 @@ struct RawMix {
 ///
 /// `Decimal` reads numbers only if its features match those that other crates switch on in `serde_json`, and rounds
 /// what has too many digits.
-struct Number(Decimal);
+pub(crate) struct Number(pub Decimal);
 
 /// The key under which `serde_json` passes a number on with its feature `arbitrary_precision`.
 const JSON_NUMBER: &str = "$serde_json::private::Number";
@@ -141,7 +141,7 @@ impl<'de> Deserialize<'de> for Number {
             type Value = Number;
 
             fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-                f.write_str("a number with at most four decimals")
+                f.write_str("a decimal number")
             }
 
             fn visit_str<E: serde::de::Error>(self, text: &str) -> Result<Number, E> {

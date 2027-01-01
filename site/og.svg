@@ -2,9 +2,9 @@
   <rect width="1200" height="630" fill="#14161a"/>
   <g font-family="Helvetica, Arial, sans-serif">
     <text x="80" y="160" font-size="76" font-weight="700" fill="#fbfbfa">stromkennzeichnung</text>
-    <text x="80" y="270" font-size="50" font-weight="700" fill="#fbfbfa">The German electricity label, § 42 EnWG</text>
+    <text x="80" y="270" font-size="50" font-weight="700" fill="#fbfbfa">The German labels for electricity and gas</text>
     <text x="80" y="338" font-size="50" font-weight="700" fill="#4ade80">for Rust and Python</text>
-    <text x="80" y="420" font-size="28" fill="#a1a1aa">Every energy mix, CO₂ and radioactive waste per kWh, adding up to 100 %</text>
+    <text x="80" y="420" font-size="28" fill="#a1a1aa">§ 42 and § 42d EnWG: every energy mix with its CO₂, adding up to 100 %</text>
   </g>
   <g>
     <rect x="80" y="480" width="228" height="26" fill="#e76624"/><rect x="312" y="480" width="150" height="26" fill="#00a888"/>

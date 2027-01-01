@@ -93,6 +93,7 @@ Binärbrüche verwandelt.
 
 | Eingabe | Warum |
 |---|---|
+| Ein Jahr vor 2023 | Es galten andere Regeln |
 | Portfolio und veröffentlichte Werte aus verschiedenen Jahren | Die Kennzeichnung wäre falsch, ohne dass man es sieht |
 | Ein Mix, der nicht 100 % ergibt | Veröffentlichte Mixe tun es; nichts wird umgerechnet |
 | kWh ohne Herkunft oder mehr Herkunft als kWh | Schreiben Sie `{"from": "unknown"}`, wenn der Rest unbekannt ist |

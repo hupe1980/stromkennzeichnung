@@ -14,6 +14,8 @@ The electricity label (Stromkennzeichnung) tells customers which energy sources 
 and how much CO₂ and radioactive waste it caused. It describes a whole calendar year of deliveries, not the electricity
 in the customer's socket. [§ 42 EnWG](https://www.gesetze-im-internet.de/enwg_2005/__42.html) says what it must hold.
 
+Suppliers of gas and hydrogen owe [a label of their own](@/docs/gas.md).
+
 ## Who must publish one? {#who}
 
 Everyone who sells electricity to end customers in Germany. The law names no minimum size. Landlords and others who sell

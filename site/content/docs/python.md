@@ -1,6 +1,6 @@
 +++
 title = "Python"
-description = "The same label in Python: dictionaries in, Decimal out, typed, with a command."
+description = "Compute the German electricity, gas and hydrogen label in Python: dictionaries in, Decimal out, typed, with a command."
 weight = 40
 
 [extra]
@@ -99,5 +99,6 @@ except sk.LabelError as error:
 | `stromkennzeichnung case.json` | The label as a table |
 | `stromkennzeichnung case.json --json` | The label as JSON |
 | `stromkennzeichnung --example case.json` | Writes a case to start from; never overwrites a file |
+| `--gas` with any of them | The same for [gas and hydrogen](@/docs/gas.md) |
 
 It exits with 1 and one line on stderr if it fails, and with 2 for wrong usage.

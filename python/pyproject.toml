@@ -6,12 +6,12 @@ build-backend = "maturin"
 name = "stromkennzeichnung"
 # Version and readme from Cargo.toml.
 dynamic = ["version", "readme"]
-description = "German electricity label (Stromkennzeichnung, § 42 EnWG): energy mixes, CO₂ and radioactive waste per kWh from a supplier's deliveries and purchases"
+description = "German energy labels: Stromkennzeichnung (§ 42 EnWG) and Gas- und Wasserstoffkennzeichnung (§ 42d EnWG), computed from a supplier's deliveries and purchases"
 requires-python = ">=3.11"
 license = "MIT OR Apache-2.0"
 # The license texts are found as LICENSE-* here: copies of the repository's, kept equal by the tests.
 # (Naming them in `license-files` collides with the crate's in the sdist.)
-keywords = ["stromkennzeichnung", "enwg", "energy", "germany", "electricity label", "fuel mix", "herkunftsnachweise"]
+keywords = ["stromkennzeichnung", "enwg", "energy", "germany", "electricity label", "gaskennzeichnung", "wasserstoff", "fuel mix", "herkunftsnachweise"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",

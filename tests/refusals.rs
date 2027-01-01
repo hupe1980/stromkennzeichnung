@@ -58,19 +58,19 @@ fn figures_out_of_range() {
     let one = |share| Mix::new([(Coal, share), (NaturalGas, dec!(100) - share)], dec!(0)).unwrap_err();
     assert_eq!(
         one(dec!(-1)).to_string(),
-        "a share of -1 %; it must be from 0 to 100 with at most four decimals"
+        "a share of -1 %; it must be from 0 to 100 with at most 4 decimals"
     );
     assert_eq!(
         one(dec!(33.33333)).to_string(),
-        "a share of 33.33333 %; it must be from 0 to 100 with at most four decimals"
+        "a share of 33.33333 %; it must be from 0 to 100 with at most 4 decimals"
     );
     assert_eq!(
         Mix::of(Coal, dec!(10000.1)).unwrap_err().to_string(),
-        "CO₂ of 10000.1 g/kWh; it must be from 0 to 10,000 with at most four decimals"
+        "CO₂ of 10000.1 g/kWh; it must be from 0 to 10,000 with at most 4 decimals"
     );
     for extreme in [Decimal::MAX, Decimal::MIN, Decimal::new(1, 28)] {
-        assert_eq!(Mix::of(Coal, extreme), Err(Error::Co2(extreme)));
-        assert_eq!(Mix::new([(Coal, extreme)], dec!(0)), Err(Error::Share(extreme)));
+        assert_eq!(Mix::of(Coal, extreme), Err(Error::Co2 { co2: extreme, decimals: 4 }));
+        assert_eq!(Mix::new([(Coal, extreme)], dec!(0)), Err(Error::Share { share: extreme, decimals: 4 }));
     }
     // Zeros at the end are not decimals.
     assert!(Mix::new([(Coal, dec!(100.0000000))], dec!(900.00000)).is_ok());
@@ -93,6 +93,12 @@ fn reference_figures() {
 }
 
 #[test]
+fn a_year_before_the_rules() {
+    let early = Portfolio::new(2022).rest(grey(1000)).label(&reference()).unwrap_err();
+    assert_eq!(early.to_string(), "the portfolio is of 2022; the rules computed here begin with 2023");
+}
+
+#[test]
 fn another_year() {
     let portfolio = Portfolio::new(2024).rest(grey(1000));
     refused(portfolio, "the portfolio is of 2024, the reference figures are of 2025");
@@ -110,7 +116,7 @@ fn deliveries_without_origin() {
          1 kWh too many",
     );
     refused(product(Delivery::new(0)), "product \"Ökostrom\": nothing was delivered");
-    refused(Portfolio::new(2025).tenant_kwh(1000), "the portfolio has neither a rest nor a product");
+    refused(Portfolio::new(2025).tenant_kwh(1000), "the portfolio has no deliveries");
 }
 
 #[test]

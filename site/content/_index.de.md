@@ -6,7 +6,7 @@ template = "index.html"
 eyebrow = "Rust · Python · Kommandozeile · Open Source"
 headline = "Stromkennzeichnung berechnen,"
 accent = "aus Ihren Lieferungen und Einkäufen"
-lede = "Stromlieferanten müssen angeben, woraus ihr Strom besteht (§ 42 EnWG). Geben Sie ein, was Sie geliefert haben und woher es kam. Sie erhalten jeden Mix, den das Gesetz verlangt, mit CO₂ und radioaktivem Abfall je Kilowattstunde und Anteilen, die 100 % ergeben."
+lede = "Stromlieferanten müssen angeben, woraus ihr Strom besteht (§ 42 EnWG). Geben Sie ein, was Sie geliefert haben und woher es kam. Sie erhalten jeden Mix, den das Gesetz verlangt, mit CO₂ und radioaktivem Abfall je Kilowattstunde und Anteilen, die 100 % ergeben. Gas und Wasserstoff (§ 42d EnWG) gehen ebenso."
 start = "Kennzeichnung berechnen"
 learn = "Was ist die Stromkennzeichnung?"
 label_title = "Eine Kennzeichnung für 2025."
@@ -86,6 +86,14 @@ a = "An der Börse gekaufter Strom, Strom aus eigenen Anlagen mit Marktprämie u
 [[extra.faq]]
 q = "Zeichnet es die Grafik, die das Gesetz verlangt?"
 a = "Nein. Sie erhalten alle Werte fertig zum Drucken; die Gestaltung ist Ihre. Eine Form schreibt das Gesetz nicht vor."
+
+[[extra.faq]]
+q = "Gibt es auch eine Kennzeichnung für Gas und Wasserstoff?"
+a = "Ja, seit dem 1. Januar 2027 (§ 42d EnWG). Jede Rechnung zeigt, welcher Anteil des Gases dieses Kunden erneuerbar oder kohlenstoffarm war, und das CO₂; einmal im Jahr zeigt der Lieferant dasselbe für alle Kunden. Dieses Paket berechnet beides."
+
+[[extra.faq]]
+q = "Wie viel CO₂ je kWh hat Erdgas auf der Gasrechnung?"
+a = "181,4 g je abgerechneter kWh, nach den Standardwerten der EBeV 2030. Die verbreiteten 201 g gehören zum Heizwert; Gas wird aber nach dem Brennwert abgerechnet."
 
 [[extra.faq]]
 q = "Ist das Rechtsberatung?"

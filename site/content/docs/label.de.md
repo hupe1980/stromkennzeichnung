@@ -15,6 +15,8 @@ radioaktiven Abfall er verursacht hat. Sie beschreibt die Lieferungen eines ganz
 Steckdose des Kunden. Was sie enthalten muss, steht in
 [§ 42 EnWG](https://www.gesetze-im-internet.de/enwg_2005/__42.html).
 
+Für Gas und Wasserstoff gibt es [eine eigene Kennzeichnung](@/docs/gas.de.md).
+
 ## Wer muss sie veröffentlichen? {#who}
 
 Alle, die in Deutschland Strom an Letztverbraucher verkaufen. Eine Mindestgröße nennt das Gesetz nicht. Auch wer

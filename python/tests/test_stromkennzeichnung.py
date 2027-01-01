@@ -18,6 +18,7 @@ import stromkennzeichnung as sk
 
 ROOT = Path(__file__).resolve().parents[2]
 CASE = ROOT / "examples" / "case.json"
+GAS = ROOT / "examples" / "gas.json"
 
 
 @pytest.fixture
@@ -210,6 +211,12 @@ def test_the_command(tmp_path: Path) -> None:
     file.write_text("{\n  !", encoding="utf-8")
     assert run(str(file)).stderr == "stromkennzeichnung: key must be a string at line 2 column 3\n"
     assert run(str(tmp_path / "none.json")).returncode == 1
+
+    gas = tmp_path / "gas.json"
+    assert run("--gas", "--example", str(gas)).returncode == 0
+    assert gas.read_bytes() == GAS.read_bytes()
+    assert run("--gas", str(gas)).stdout == str(sk.gas.load(GAS))
+    assert run(str(gas)).returncode == 1  # no electricity
     assert run().returncode == run("--example").returncode == 2
 
 
@@ -218,7 +225,45 @@ def test_bills_do_not_copy(case: dict[str, Any]) -> None:
     assert label.bill("Ökostrom")[1] is label.bill("Ökostrom")[1]
 
 
-PAGES = ["python/README.md", "site/content/docs/python.md", "site/content/docs/python.de.md"]
+def test_gas_and_hydrogen() -> None:
+    case = json.loads(GAS.read_text(encoding="utf-8"))
+    label = sk.gas.label(case["portfolio"], case["reference"])
+    assert label == sk.gas.load(GAS) and (label.year, label.source) == (2026, case["reference"]["source"])
+    assert [mix.name for mix in label.products] == ["Erdgas", "Biogas 10", "Wasserstoff"]
+    germany, every = label.germany, label.all_states
+    assert every is not None and (germany.kind, every.kind) == ("germany", "all_states")
+    assert sum(share.percent for share in germany.shares) == 100
+    assert label.guaranteed == {"renewable_gas": 10_000_000, "renewable_hydrogen": 31_000_000}
+    assert germany.hydrogen is not None and str(germany.hydrogen.percent) == "0.1"
+    assert label.products[2].hydrogen is None
+    assert label.to_dict()["germany"]["basis"] == germany.basis == "§ 42d Abs. 1 Satz 2 Nr. 1 EnWG"
+
+    del case["portfolio"]["products"]["Wasserstoff"]["network"]
+    with pytest.raises(sk.LabelError, match=r"^portfolio\.products\.Wasserstoff: missing field `network`$"):
+        sk.gas.label(case["portfolio"], case["reference"])
+
+
+def test_a_gas_bill() -> None:
+    biomethane: sk.gas.Mix = {"shares": {"renewable_gas": 100}, "co2": 0}
+    natural_gas: sk.gas.Mix = {"shares": {"other_gas": 100}, "co2": Decimal("181.4")}
+    tariff: sk.gas.Blend = {"blend": [{"percent": 10, "of": biomethane}, {"percent": 90, "of": natural_gas}]}
+    bill = sk.gas.bill([(3_000, natural_gas), (9_000, tariff)])
+    assert (bill.kind, bill.kwh, str(bill.co2)) == ("bill", 12_000, "168")
+    share = bill.share("renewable_gas")
+    assert (str(share.percent), share.name) == ("7.5", "Gas aus erneuerbaren Quellen")
+    with pytest.raises(ValueError, match="no source"):
+        bill.share("coal")  # type: ignore[arg-type]
+    with pytest.raises(sk.LabelError, match="a bill without gas or hydrogen"):
+        sk.gas.bill([])
+
+
+PAGES = [
+    "python/README.md",
+    "site/content/docs/python.md",
+    "site/content/docs/python.de.md",
+    "site/content/docs/gas.md",
+    "site/content/docs/gas.de.md",
+]
 
 
 def code(page: str) -> list[str]:
@@ -250,6 +295,7 @@ def test_a_type_checker_accepts_the_documentation(page: str, tmp_path: Path) -> 
 def test_copies_are_equal() -> None:
     package = ROOT / "python"
     assert (package / "src/stromkennzeichnung/example.json").read_bytes() == CASE.read_bytes()
+    assert (package / "src/stromkennzeichnung/gas.json").read_bytes() == GAS.read_bytes()
     for name in ("LICENSE-MIT", "LICENSE-APACHE"):
         assert (package / name).read_bytes() == (ROOT / name).read_bytes()
     versions = [

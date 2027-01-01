@@ -1,6 +1,6 @@
 +++
 title = "Python"
-description = "Dieselbe Kennzeichnung in Python: Dictionarys hinein, Decimal heraus, typisiert, mit Befehl."
+description = "Strom-, Gas- und Wasserstoffkennzeichnung in Python berechnen: Dictionarys hinein, Decimal heraus, typisiert, mit Befehl."
 weight = 40
 
 [extra]
@@ -99,5 +99,6 @@ except sk.LabelError as error:
 | `stromkennzeichnung case.json` | Die Kennzeichnung als Tabelle |
 | `stromkennzeichnung case.json --json` | Die Kennzeichnung als JSON |
 | `stromkennzeichnung --example case.json` | Schreibt einen Fall zum Anfangen; überschreibt nie eine Datei |
+| `--gas` bei jedem davon | Dasselbe für [Gas und Wasserstoff](@/docs/gas.de.md) |
 
 Bei einem Fehler endet er mit 1 und einer Zeile auf stderr, bei falschem Aufruf mit 2.

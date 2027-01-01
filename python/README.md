@@ -1,7 +1,8 @@
 # stromkennzeichnung
 
 Compute the German electricity label (Stromkennzeichnung, § 42 EnWG) in Python: every energy mix a supplier must publish,
-with CO₂ and radioactive waste per kWh, from what it delivered and purchased in a year.
+with CO₂ and radioactive waste per kWh, from what it delivered and purchased in a year. `stromkennzeichnung.gas` does the
+same for gas and hydrogen (§ 42d EnWG, since 2027-01-01).
 
 **[The label explained](https://hupe1980.github.io/stromkennzeichnung/docs/electricity-label/)** ·
 **[Documentation](https://hupe1980.github.io/stromkennzeichnung/docs/python/)**
@@ -51,6 +52,17 @@ for mix in label.bill("Ökostrom"):  # what this customer's bill must show
     for share in mix.shares:
         print(" ", share.name, share.percent, "%")
 ```
+
+Gas and hydrogen, where a bill shows what this customer got:
+
+```python
+biomethane: sk.gas.Mix = {"shares": {"renewable_gas": 100}, "co2": 0}
+natural_gas: sk.gas.Mix = {"shares": {"other_gas": 100}, "co2": 181.4}
+tariff: sk.gas.Blend = {"blend": [{"percent": 10, "of": biomethane}, {"percent": 90, "of": natural_gas}]}
+print(sk.gas.bill([(3_000, natural_gas), (9_000, tariff)]))
+```
+
+[The page on gas and hydrogen](https://hupe1980.github.io/stromkennzeichnung/docs/gas-label/) has the supplier's yearly mix.
 
 Shares are `decimal.Decimal` and add up to exactly 100. Input that does not add up raises `LabelError`, which names the
 delivery, the figure and the amount. The package is typed and has no dependencies; wheels cover CPython 3.11 and newer.

@@ -1,16 +1,19 @@
-"""German electricity label (§ 42 EnWG): energy mixes, CO₂ and radioactive waste per kWh."""
+"""German electricity label (§ 42 EnWG): energy mixes, CO₂ and radioactive waste per kWh.
+
+`stromkennzeichnung.gas` is the label for gas and hydrogen (§ 42d EnWG).
+"""
 
 from __future__ import annotations
 
-import json
 import os
 from collections.abc import Mapping, Sequence
 from decimal import Decimal
-from operator import index
 from pathlib import Path
-from typing import Literal, NotRequired, SupportsIndex, TypedDict
+from typing import Literal, NotRequired, TypedDict
 
+from . import gas
 from ._native import CountryShare, Label, LabelError, LabelMix, Register, Share, read
+from ._plain import dumps
 
 __all__ = [
     "CountryShare",
@@ -25,6 +28,7 @@ __all__ = [
     "Register",
     "Share",
     "Source",
+    "gas",
     "label",
     "load",
 ]
@@ -74,21 +78,10 @@ class Reference(TypedDict):
 def label(portfolio: Portfolio, reference: Reference) -> Label:
     """The label for the year. Raises LabelError for whatever does not add up."""
     case = {"reference": reference, "portfolio": portfolio}
-    return read(json.dumps(case, default=_text), False)
+    return read(dumps(case), False)
 
 
 def load(path: str | os.PathLike[str]) -> Label:
     """The label of a JSON file that holds {"reference": ..., "portfolio": ...}."""
     # Editors on Windows may put a byte order mark first.
     return read(Path(path).read_text(encoding="utf-8-sig"), True)
-
-
-def _text(value: object) -> object:
-    if isinstance(value, Decimal):
-        whole = value.is_finite() and value == value.to_integral_value()
-        return int(value) if whole else str(value)
-    if isinstance(value, Mapping):
-        return dict(value)
-    if isinstance(value, SupportsIndex):  # whole numbers of numpy and others
-        return index(value)
-    raise TypeError(f"{value!r} is not a number, text, list or dictionary")

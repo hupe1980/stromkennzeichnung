@@ -1,6 +1,6 @@
 # Security policy
 
-stromkennzeichnung computes the figures a supplier must publish about its electricity. A
+stromkennzeichnung computes the figures a supplier must publish about its electricity, gas and hydrogen. A
 panic, an unbounded allocation or a silently wrong value on any input is a bug; please
 report one privately.
 

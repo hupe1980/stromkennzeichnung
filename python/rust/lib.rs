@@ -1,4 +1,4 @@
-//! The Python package `stromkennzeichnung`: the crate's label over its JSON form, with `Decimal` out.
+//! The Python package `stromkennzeichnung`: the crate's labels over their JSON form, with `Decimal` out.
 
 use std::collections::HashMap;
 
@@ -9,6 +9,8 @@ use pyo3::types::PyTuple;
 use rust_decimal::Decimal;
 use stromkennzeichnung as core;
 use stromkennzeichnung::{Case, MixKind};
+
+mod gas;
 
 create_exception!(
     stromkennzeichnung,
@@ -24,9 +26,15 @@ fn refused(error: impl std::fmt::Display) -> PyErr {
 /// The label of a case as JSON text. `file` keeps line and column in messages.
 #[pyfunction]
 fn read(py: Python<'_>, text: &str, file: bool) -> PyResult<Label> {
+    let case: Case = parse(text, file)?;
+    Label::new(py, case.label().map_err(refused)?)
+}
+
+/// What a JSON text says, or the place of the mistake in it.
+fn parse<T: serde::de::DeserializeOwned>(text: &str, file: bool) -> PyResult<T> {
     let mut json = serde_json::Deserializer::from_str(text);
-    let case: Result<Case, _> = serde_path_to_error::deserialize(&mut json);
-    let case = case.map_err(|error| {
+    let value: Result<T, _> = serde_path_to_error::deserialize(&mut json);
+    let value = value.map_err(|error| {
         let (path, error) = (error.path().to_string(), error.into_inner());
         let mut message = error.to_string();
         if !file {
@@ -39,7 +47,7 @@ fn read(py: Python<'_>, text: &str, file: bool) -> PyResult<Label> {
         refused(if path.is_empty() { message } else { format!("{path}: {message}") })
     })?;
     json.end().map_err(refused)?;
-    Label::new(py, case.label().map_err(refused)?)
+    Ok(value)
 }
 
 /// A source's share of a mix, in %.
@@ -371,13 +379,35 @@ impl Label {
 /// The compiled part of the package.
 #[pymodule]
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
-    module
-        .add("__all__", ["CountryShare", "Label", "LabelError", "LabelMix", "Register", "Share", "read"])?;
+    module.add(
+        "__all__",
+        [
+            "BlendedHydrogen",
+            "CountryShare",
+            "GasLabel",
+            "GasLabelMix",
+            "GasShare",
+            "Label",
+            "LabelError",
+            "LabelMix",
+            "Register",
+            "Share",
+            "bill_gas",
+            "read",
+            "read_gas",
+        ],
+    )?;
     module.add("LabelError", module.py().get_type::<LabelError>())?;
     module.add_class::<Label>()?;
     module.add_class::<LabelMix>()?;
     module.add_class::<Share>()?;
     module.add_class::<CountryShare>()?;
     module.add_class::<Register>()?;
+    module.add_class::<gas::GasLabel>()?;
+    module.add_class::<gas::GasLabelMix>()?;
+    module.add_class::<gas::GasShare>()?;
+    module.add_class::<gas::BlendedHydrogen>()?;
+    module.add_function(wrap_pyfunction!(gas::read_gas, module)?)?;
+    module.add_function(wrap_pyfunction!(gas::bill_gas, module)?)?;
     module.add_function(wrap_pyfunction!(read, module)?)
 }

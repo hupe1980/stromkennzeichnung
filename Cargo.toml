@@ -1,15 +1,15 @@
 [package]
 name = "stromkennzeichnung"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.85"
-description = "German electricity label (Stromkennzeichnung, § 42 EnWG): energy mixes, CO₂ and radioactive waste per kWh from a supplier's deliveries and purchases"
+description = "German energy labels: Stromkennzeichnung (§ 42 EnWG) and Gas- und Wasserstoffkennzeichnung (§ 42d EnWG), computed from a supplier's deliveries and purchases"
 documentation = "https://docs.rs/stromkennzeichnung"
 homepage = "https://hupe1980.github.io/stromkennzeichnung/"
 repository = "https://github.com/hupe1980/stromkennzeichnung"
 readme = "README.md"
 license = "MIT OR Apache-2.0"
-keywords = ["stromkennzeichnung", "energy", "germany", "electricity", "fuel-mix"]
+keywords = ["stromkennzeichnung", "energy", "germany", "electricity", "gas"]
 categories = ["finance", "science"]
 # The website pages are included because their Rust examples are doctests of the library.
 include = [

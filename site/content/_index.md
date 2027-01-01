@@ -6,7 +6,7 @@ template = "index.html"
 eyebrow = "Rust · Python · command line · open source"
 headline = "The German electricity label,"
 accent = "computed from what you delivered"
-lede = "Suppliers in Germany must publish what their electricity is made of: the Stromkennzeichnung of § 42 EnWG. Enter what you delivered and where it was from. You get every mix the law asks for, with CO₂ and radioactive waste per kilowatt-hour, and shares that add up to 100 %."
+lede = "Suppliers in Germany must publish what their electricity is made of: the Stromkennzeichnung of § 42 EnWG. Enter what you delivered and where it was from. You get every mix the law asks for, with CO₂ and radioactive waste per kilowatt-hour, and shares that add up to 100 %. Gas and hydrogen (§ 42d EnWG) work the same way."
 start = "Compute a label"
 learn = "What is the label?"
 label_title = "A label for 2025."
@@ -103,6 +103,14 @@ a = "Electricity bought on the exchange, from own plants with the market premium
 [[extra.faq]]
 q = "Does it draw the chart the law asks for?"
 a = "No. It gives you every figure ready to print; the design is yours. The law prescribes no form."
+
+[[extra.faq]]
+q = "Is there a label for gas and hydrogen?"
+a = "Yes, since 1 January 2027 (§ 42d EnWG). Every bill shows what share of this customer's gas was renewable or low-carbon, and its CO₂; once a year the supplier shows the same for all its customers. This package computes both."
+
+[[extra.faq]]
+q = "How much CO₂ per kWh does natural gas have on a gas bill?"
+a = "181.4 g per kWh as billed, from the standard values of the EBeV 2030. The common 201 g belongs to the net calorific value (Heizwert), while gas is billed by the gross calorific value (Brennwert)."
 
 [[extra.faq]]
 q = "Is this legal advice?"

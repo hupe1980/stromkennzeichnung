@@ -2,8 +2,23 @@ from decimal import Decimal
 from typing import Any, Literal, final
 
 from . import Source
+from .gas import Source as GasSource
 
-__all__ = ["CountryShare", "Label", "LabelError", "LabelMix", "Register", "Share", "read"]
+__all__ = [
+    "BlendedHydrogen",
+    "CountryShare",
+    "GasLabel",
+    "GasLabelMix",
+    "GasShare",
+    "Label",
+    "LabelError",
+    "LabelMix",
+    "Register",
+    "Share",
+    "bill_gas",
+    "read",
+    "read_gas",
+]
 
 class LabelError(ValueError):
     """Why there is no label: the message names the delivery, the figure and the amount."""
@@ -141,3 +156,103 @@ class Label:
 
 def read(text: str, file: bool) -> Label:
     """The label of a case as JSON text. `file` keeps line and column in messages."""
+
+@final
+class GasShare:
+    """A source's share of a mix of gas and hydrogen, in %."""
+
+    @property
+    def source(self) -> GasSource:
+        """The source: "renewable_gas", "other_gas", ..."""
+    @property
+    def name(self) -> str:
+        """The statute's German name."""
+    @property
+    def percent(self) -> Decimal:
+        """What the label shows, with one decimal. The shares of a mix add up to exactly 100."""
+    @property
+    def exact(self) -> Decimal:
+        """Not rounded, to 26 decimals."""
+    def __eq__(self, other: object, /) -> bool: ...
+    def __ne__(self, other: object, /) -> bool: ...
+
+@final
+class BlendedHydrogen:
+    """The hydrogen blended into gas, in % of what came from gas networks."""
+
+    @property
+    def percent(self) -> Decimal:
+        """All of it."""
+    @property
+    def renewable_percent(self) -> Decimal:
+        """Hydrogen from renewable sources."""
+    @property
+    def low_carbon_percent(self) -> Decimal:
+        """Low-carbon hydrogen."""
+    def __eq__(self, other: object, /) -> bool: ...
+    def __ne__(self, other: object, /) -> bool: ...
+
+@final
+class GasLabelMix:
+    """One mix of the label for gas and hydrogen, ready to print."""
+
+    @property
+    def kind(self) -> Literal["germany", "all_states", "product", "bill"]:
+        """What the mix describes."""
+    @property
+    def name(self) -> str:
+        """The heading: a product's name, or the German name of the kind of mix."""
+    @property
+    def kwh(self) -> int:
+        """The kWh it describes."""
+    @property
+    def shares(self) -> tuple[GasShare, ...]:
+        """All six shares in the statute's order, zeros included."""
+    def share(self, source: GasSource) -> GasShare:
+        """The share of one source."""
+    @property
+    def co2(self) -> Decimal:
+        """CO₂ in whole g/kWh."""
+    @property
+    def hydrogen(self) -> BlendedHydrogen | None:
+        """The hydrogen blended into the gas, which must be named apart; None if there is none."""
+    @property
+    def basis(self) -> str:
+        """The sentence that asks for the mix."""
+    def __eq__(self, other: object, /) -> bool: ...
+    def __ne__(self, other: object, /) -> bool: ...
+
+@final
+class GasLabel:
+    """A supplier's label for gas and hydrogen for a year. `print` shows it as a table."""
+
+    @property
+    def year(self) -> int:
+        """The year of the deliveries."""
+    @property
+    def source(self) -> str:
+        """Where the residual mix is from."""
+    @property
+    def germany(self) -> GasLabelMix:
+        """The supplier's mix in Germany."""
+    @property
+    def all_states(self) -> GasLabelMix | None:
+        """The supplier's mix in all member states where it is active; None if that is Germany alone."""
+    @property
+    def products(self) -> tuple[GasLabelMix, ...]:
+        """The tariffs over the year, in the order given. A bill shows `gas.bill` instead."""
+    @property
+    def guaranteed(self) -> dict[GasSource, int]:
+        """kWh in Germany that guarantees of origin cover, by source."""
+    def to_json(self) -> str:
+        """The label as JSON text, decimals as strings."""
+    def to_dict(self) -> dict[str, Any]:
+        """The same as a dictionary."""
+    def __eq__(self, other: object, /) -> bool: ...
+    def __ne__(self, other: object, /) -> bool: ...
+
+def read_gas(text: str, file: bool) -> GasLabel:
+    """The label of a case for gas and hydrogen as JSON text. `file` keeps line and column in messages."""
+
+def bill_gas(text: str) -> GasLabelMix:
+    """The mix of a bill as JSON text: {"bill": [[kwh, mix], ...]}."""

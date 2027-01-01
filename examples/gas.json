@@ -1,0 +1,45 @@
+{
+  "reference": {
+    "year": 2026,
+    "source": "Beispielwerte: Erdgas nach EBeV 2030, 181,4 g/kWh (Brennwert)",
+    "evidence": "not_yet",
+    "gas": {"shares": {"other_gas": 100}, "co2": 181.4},
+    "hydrogen": {"shares": {"other_hydrogen": 100}, "co2": 300}
+  },
+  "portfolio": {
+    "year": 2026,
+    "products": {
+      "Erdgas": {
+        "network": "gas",
+        "kwh": 900000000,
+        "purchases": [
+          {"kwh": 200000000, "from": {"exchange": {"shares": {"renewable_gas": 1, "other_gas": 99}, "co2": 179.6}}},
+          {"from": "residual"}
+        ]
+      },
+      "Biogas 10": {
+        "network": "gas",
+        "kwh": 100000000,
+        "guarantees": [
+          {"source": "renewable_gas", "mwh": 10000, "co2": 0},
+          {"source": "renewable_hydrogen", "mwh": 1000, "co2": 0}
+        ],
+        "hydrogen_limit": 2,
+        "purchases": [{"from": "residual"}]
+      },
+      "Wasserstoff": {
+        "network": "hydrogen",
+        "kwh": 50000000,
+        "guarantees": [{"source": "renewable_hydrogen", "mwh": 30000, "co2": 0}],
+        "purchases": [{"from": {"shares": {"low_carbon_hydrogen": 100}, "co2": 90}}]
+      }
+    },
+    "abroad": {
+      "AT": {
+        "network": "gas",
+        "kwh": 50000000,
+        "purchases": [{"from": {"shares": {"renewable_gas": 4, "other_gas": 96}, "co2": 174.2}}]
+      }
+    }
+  }
+}

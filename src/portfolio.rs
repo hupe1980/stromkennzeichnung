@@ -1,10 +1,13 @@
 use std::collections::BTreeMap;
 
 use crate::mix::{HUNDRED, Mix, Reference, Source, check_name, unscaled};
-use crate::{Country, Error, Label};
+use crate::{Country, Error, Label, Place};
 
 /// Twice what Germany uses in a year; bounds the integers used inside.
 pub(crate) const MOST_KWH: u64 = 1_000_000_000_000;
+
+/// § 42 EnWG reads as computed here since 2023-01-01.
+const FIRST_YEAR: u16 = 2023;
 
 /// Where purchased electricity is from.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -124,7 +127,7 @@ pub struct Portfolio {
 }
 
 impl Portfolio {
-    /// An empty portfolio of a calendar year. The rules are those for 2023 and later.
+    /// An empty portfolio of a calendar year, 2023 or later.
     pub fn new(year: u16) -> Self {
         Self { year, rest: None, products: Vec::new(), tenant_kwh: 0 }
     }
@@ -163,6 +166,9 @@ impl Portfolio {
 
     /// The rest and the products as sums, checked.
     pub(crate) fn supplies(&self, reference: &Reference) -> Result<(Option<Supply>, Vec<Supply>), Error> {
+        if self.year < FIRST_YEAR {
+            return Err(Error::TooEarly { year: self.year, first: FIRST_YEAR });
+        }
         if self.year != reference.year {
             return Err(Error::Year { portfolio: self.year, reference: reference.year });
         }
@@ -204,7 +210,7 @@ pub(crate) struct Supply {
 impl Supply {
     fn new(name: Option<&str>, delivery: &Delivery, reference: &Reference) -> Result<Self, Error> {
         let kwh = delivery.kwh;
-        let name = || name.map(str::to_owned);
+        let name = || name.map_or(Place::Rest, |name| Place::Product(name.to_owned()));
         if kwh == 0 {
             return Err(Error::NothingDelivered { delivery: name() });
         }
@@ -243,7 +249,7 @@ impl Supply {
                 }
                 Origin::Mix(mix) => {
                     if let Some(source) = mix.supported() {
-                        return Err(Error::Purchase { delivery: name(), source });
+                        return Err(Error::Purchase { delivery: name(), source: source.key() });
                     }
                     if mix.shares[renewable] > most {
                         let share = unscaled(mix.shares[renewable]);

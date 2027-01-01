@@ -20,7 +20,16 @@ pytestmark = pytest.mark.skipif(not DIST, reason="STROMKENNZEICHNUNG_DIST names 
 
 PACKAGE = {
     f"stromkennzeichnung/{name}"
-    for name in ("__init__.py", "__main__.py", "_native.pyi", "example.json", "py.typed")
+    for name in (
+        "__init__.py",
+        "__main__.py",
+        "_native.pyi",
+        "_plain.py",
+        "example.json",
+        "gas.json",
+        "gas.py",
+        "py.typed",
+    )
 }
 LICENSES = ("LICENSE-MIT", "LICENSE-APACHE")
 PRIVATE = re.compile(

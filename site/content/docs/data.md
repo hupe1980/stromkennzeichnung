@@ -91,6 +91,7 @@ mix that does not exist is `null`. Shares, CO₂ and waste are text, so no reade
 
 | Input | Why |
 |---|---|
+| A year before 2023 | Other rules applied |
 | Portfolio and reference figures of different years | The label would be wrong without a sign of it |
 | A mix that does not add up to 100 % | Published mixes do; nothing is scaled |
 | kWh without origin, or more origin than kWh | Say `{"from": "unknown"}` if the rest is unknown |
