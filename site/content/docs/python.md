@@ -13,7 +13,7 @@ search_title = "The German electricity label in Python"
 pip install stromkennzeichnung
 ```
 
-For CPython 3.11 and newer, without dependencies.
+For CPython 3.11 and newer, free-threaded from 3.14, without dependencies.
 
 ## A label {#label}
 

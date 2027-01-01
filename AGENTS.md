@@ -17,6 +17,7 @@ Python package. No I/O in the library, one required dependency.
 | `tests/properties.rs` | random portfolios, and a second calculation |
 | `tests/site.rs`, `tests/workflows.rs` | what README and website say; what the release chain must keep |
 | `examples/case.json`, `gas.json` | the example cases; `python/src/stromkennzeichnung/` holds copies (`example.json`, `gas.json`) |
+| `.github/bom.py` | the bill of materials of a release |
 | `python/` | the Python package over PyO3, its own Cargo workspace, and the command |
 | `site/` | the website (Zola), in English (`x.md`) and German (`x.de.md`) with the same numbers, terms and code |
 

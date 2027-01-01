@@ -67,6 +67,13 @@ fn publishing_uses_the_trusted_publishers_and_no_stored_token() {
 }
 
 #[test]
+fn a_release_has_a_bill_of_materials_tried_before_it_is_published() {
+    let (python, release) = (WORKFLOWS[2].1, WORKFLOWS[3].1);
+    assert!(python.contains(".github/bom.py") && release.contains(".github/bom.py"));
+    assert!(release.contains("needs: [publish, python]") && release.contains(".cdx.json"));
+}
+
+#[test]
 fn both_dependency_trees_are_audited() {
     let ci = WORKFLOWS[0].1;
     assert_eq!(ci.matches("EmbarkStudios/cargo-deny-action@").count(), 2);

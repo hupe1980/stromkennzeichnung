@@ -13,7 +13,7 @@ search_title = "Stromkennzeichnung in Python berechnen"
 pip install stromkennzeichnung
 ```
 
-Für CPython 3.11 und neuer, ohne Abhängigkeiten.
+Für CPython 3.11 und neuer, mit freiem Threading ab 3.14, ohne Abhängigkeiten.
 
 ## Eine Kennzeichnung {#label}
 

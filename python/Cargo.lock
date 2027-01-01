@@ -398,7 +398,7 @@ dependencies = [
 
 [[package]]
 name = "stromkennzeichnung"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "rust_decimal",
  "serde",
@@ -406,7 +406,7 @@ dependencies = [
 
 [[package]]
 name = "stromkennzeichnung-python"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "pyo3",
  "rust_decimal",

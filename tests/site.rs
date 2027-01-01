@@ -144,7 +144,7 @@ fn numbers(page: &str, german: bool) -> BTreeSet<String> {
         Some((before, after)) => format!("{before}{}", after.split_once("[[extra.cards]]").unwrap().1),
         None => page.to_owned(),
     };
-    let page = page.replace("Apache-2.0", "").replace("CPython 3.11", "");
+    let page = page.replace("Apache-2.0", "").replace("CPython 3.11", "").replace(" 3.14,", "");
     let prose: String = page.split("```").step_by(2).collect();
     let prose: String = prose.split('`').step_by(2).collect();
     let prose = prose.split("](").enumerate().map(|(i, part)| match part.split_once(')') {

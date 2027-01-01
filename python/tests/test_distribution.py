@@ -44,9 +44,10 @@ def files(suffix: str) -> list[Path]:
     return found
 
 
-def test_every_wheel_runs_on_every_python_from_3_11() -> None:
+def test_wheels_are_for_python_from_3_11_and_free_threaded_from_3_14() -> None:
     for wheel in files(".whl"):
-        assert wheel.stem.split("-")[-3:-1] == ["cp311", "abi3"], wheel.name
+        tag = "-".join(wheel.stem.split("-")[-3:-1])
+        assert tag in ("cp311-abi3", "cp314-cp314t", "cp315-abi3.abi3t"), wheel.name
 
 
 def test_wheels_hold_the_package_one_extension_and_the_licenses() -> None:

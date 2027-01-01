@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (2027-01-01)
+
+- Python: wheels for free-threaded CPython 3.14 and newer.
+- Each GitHub release carries a bill of materials (CycloneDX).
+
 ## 0.2.0 (2027-01-01)
 
 The label for gas and hydrogen (§ 42d EnWG), in force since this day.

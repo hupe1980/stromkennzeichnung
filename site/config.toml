@@ -82,7 +82,7 @@ dark_theme = "ayu-dark"
 [extra]
 msrv = "1.85"
 # The package's version and the day the pages were last checked: both appear in the structured data.
-version = "0.2.0"
+version = "0.2.1"
 reviewed = "2027-01-01"
 repository = "https://github.com/hupe1980/stromkennzeichnung"
 author_url = "https://github.com/hupe1980"

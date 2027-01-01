@@ -65,7 +65,8 @@ print(sk.gas.bill([(3_000, natural_gas), (9_000, tariff)]))
 [The page on gas and hydrogen](https://hupe1980.github.io/stromkennzeichnung/docs/gas-label/) has the supplier's yearly mix.
 
 Shares are `decimal.Decimal` and add up to exactly 100. Input that does not add up raises `LabelError`, which names the
-delivery, the figure and the amount. The package is typed and has no dependencies; wheels cover CPython 3.11 and newer.
+delivery, the figure and the amount. The package is typed and has no dependencies; wheels cover CPython 3.11 and
+newer, free-threaded from 3.14.
 
 Names from your data, such as product names, are returned as given: escape them before you put them into HTML.
 

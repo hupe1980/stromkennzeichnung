@@ -7,6 +7,7 @@ import json
 import re
 import subprocess
 import sys
+import sysconfig
 from decimal import Decimal
 from importlib.util import find_spec
 from pathlib import Path
@@ -241,6 +242,11 @@ def test_gas_and_hydrogen() -> None:
     del case["portfolio"]["products"]["Wasserstoff"]["network"]
     with pytest.raises(sk.LabelError, match=r"^portfolio\.products\.Wasserstoff: missing field `network`$"):
         sk.gas.label(case["portfolio"], case["reference"])
+
+
+def test_free_threaded_python_stays_free_threaded() -> None:
+    if sysconfig.get_config_var("Py_GIL_DISABLED"):
+        assert not getattr(sys, "_is_gil_enabled")()  # noqa: B009 (unknown to the types of 3.11)
 
 
 def test_a_gas_bill() -> None:

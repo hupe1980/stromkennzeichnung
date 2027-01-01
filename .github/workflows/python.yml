@@ -22,7 +22,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # One abi3 wheel per platform for every CPython from 3.11, tested where the runner can run it.
+        # Three wheels per platform, tested where the runner can run them: every CPython from 3.11 (abi3), every
+        # free-threaded one from 3.15 (abi3t), and free-threaded 3.14, which has no stable ABI.
         include:
           - { os: ubuntu-latest, target: x86_64-unknown-linux-gnu, manylinux: '2_28', test: true }
           - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu, manylinux: '2_28', test: true }
@@ -38,7 +39,10 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.11'
+          python-version: |
+            3.14t
+            3.15t
+            3.11
       - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
         with:
           command: build
@@ -46,8 +50,24 @@ jobs:
           manylinux: ${{ matrix.manylinux }}
           maturin-version: v1.16.0
           working-directory: python
-          args: --release --locked --out ../dist
-      - name: The wheel holds the package and nothing else
+          args: --release --locked --out ../dist -i 3.11
+      - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
+        with:
+          command: build
+          target: ${{ matrix.target }}
+          manylinux: ${{ matrix.manylinux }}
+          maturin-version: v1.16.0
+          working-directory: python
+          args: --release --locked --out ../dist -i 3.14t
+      - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
+        with:
+          command: build
+          target: ${{ matrix.target }}
+          manylinux: ${{ matrix.manylinux }}
+          maturin-version: v1.16.0
+          working-directory: python
+          args: --release --locked --out ../dist --features abi3t -i 3.15t
+      - name: The wheels hold the package and nothing else
         run: |
           python -m pip install pytest
           STROMKENNZEICHNUNG_DIST=dist python -m pytest -q python/tests/test_distribution.py -k wheel
@@ -61,6 +81,26 @@ jobs:
         with:
           python-version: '3.15'
       - name: Test the wheel on CPython 3.15
+        if: matrix.test
+        run: |
+          python -m pip install pytest
+          python -m pip install --no-index --find-links dist stromkennzeichnung
+          python -m pytest -q -p no:cacheprovider python/tests
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: matrix.test
+        with:
+          python-version: '3.14t'
+      - name: Test the wheel on free-threaded CPython 3.14
+        if: matrix.test
+        run: |
+          python -m pip install pytest
+          python -m pip install --no-index --find-links dist stromkennzeichnung
+          python -m pytest -q -p no:cacheprovider python/tests
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: matrix.test
+        with:
+          python-version: '3.15t'
+      - name: Test the wheel on free-threaded CPython 3.15
         if: matrix.test
         run: |
           python -m pip install pytest
@@ -99,3 +139,29 @@ jobs:
         with:
           name: python-sdist
           path: dist/*.tar.gz
+
+  # Release writes the bill of materials of what it published; here it must work before anything is published.
+  complete:
+    name: All files and their bill of materials
+    needs: [wheel, sdist]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: python-*
+          merge-multiple: true
+          path: dist
+      - name: Three wheels for each of the eight platforms, and the sdist
+        run: |
+          ls dist
+          test "$(ls dist/*-cp311-abi3-*.whl | wc -l)" -eq 8
+          test "$(ls dist/*-cp314-cp314t-*.whl | wc -l)" -eq 8
+          test "$(ls dist/*-cp315-abi3.abi3t-*.whl | wc -l)" -eq 8
+          test "$(ls dist | wc -l)" -eq 25
+      - uses: taiki-e/install-action@3e258e9f8bebcb4a8b78db183a4c155b8469827b # v2.91.15
+        with:
+          tool: cargo-cyclonedx@0.5.10
+      - run: python3 .github/bom.py bom.cdx.json dist/*
